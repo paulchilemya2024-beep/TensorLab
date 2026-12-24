@@ -1,6 +1,6 @@
 # TensorLab v1.0
 
-An experimental AI infrastructure performance laboratory. **v1.0 is a release candidate pending CUDA and live deployment validation.** This release benchmarks a small, original synthetic convolutional neural network, not model accuracy.
+An experimental AI infrastructure performance laboratory. **v1.0 is a release candidate with real native CUDA validation and successful CPU CI; GPU container and dedicated runner validation are pending.** This release benchmarks a small, original synthetic convolutional neural network, not model accuracy.
 
 ## Quick start (PowerShell)
 
@@ -282,3 +282,7 @@ The companion silent 42-second AVI presents actual local evidence, architecture,
 ## Published experiment evidence
 
 This repository contains selected historical and release verification summaries. Full per-request raw runs and machine-local logs are not included in the public source tree. Re-run the documented commands to regenerate them. See [examples/README.md](examples/README.md).
+
+## Real GTX 1650 validation
+
+See [real GPU measurements](docs/gpu-validation.md) and [structured evidence](examples/gpu-validation/summary.json): 18 valid paired training runs, 12 CUDA inference trials, and five passing targeted CUDA tests. The published historical mock results remain explicitly separate. GPU CI and CUDA container smoke tests are not claimed.
