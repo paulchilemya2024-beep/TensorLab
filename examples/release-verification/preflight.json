@@ -1,0 +1,43 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "logical_cpus": 8,
+    "ram_bytes": null,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "utilization_pct": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 4096.0,
+        "temperature_c": 42.0
+      }
+    ],
+    "gpu_driver_versions": [
+      "621.47"
+    ],
+    "torch": {
+      "installed": false
+    }
+  },
+  "dependencies": {
+    "torch": false,
+    "fastapi": false,
+    "httpx": false,
+    "psutil": false
+  },
+  "cuda_workload": "blocked",
+  "docker": {
+    "status": "blocked",
+    "detail": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "exit_code": 1
+  },
+  "kubernetes_context": {
+    "status": "blocked",
+    "detail": "error: current-context is not set",
+    "exit_code": 1
+  },
+  "note": "A ready probe is not an end-to-end deployment or benchmark result."
+}

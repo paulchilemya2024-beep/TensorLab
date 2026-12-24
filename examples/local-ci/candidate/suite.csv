@@ -1,0 +1,11 @@
+case,metric,direction,unit,valid_trials,requested_trials,median,min,max
+buffered-storage,sequential_mib_s,higher,MiB/s,3,3,996.4492821995879,790.4529893978681,1003.4826377508098
+buffered-storage,random_mib_s,higher,MiB/s,3,3,108.62225681648692,85.19750750568835,128.1023988205534
+mock-single,completed_rps,higher,requests/s,3,3,225.33510149284035,225.10114073945854,226.27109199867166
+mock-single,p95_latency_ms,lower,ms,3,3,18.25930496561341,17.99720501585398,18.3504600165179
+mock-single,failure_pct,lower,percentage points,3,3,0.0,0.0,0.0
+mock-single,rejection_pct,lower,percentage points,3,3,0.0,0.0,0.0
+mock-batched,completed_rps,higher,requests/s,3,3,529.1404246315711,495.0565508279319,532.5054648566668
+mock-batched,p95_latency_ms,lower,ms,3,3,7.549134967848659,7.5427849718835205,8.298410012503153
+mock-batched,failure_pct,lower,percentage points,3,3,0.0,0.0,0.0
+mock-batched,rejection_pct,lower,percentage points,3,3,0.0,0.0,0.0

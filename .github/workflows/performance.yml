@@ -1,0 +1,72 @@
+name: Dedicated performance regression
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Benchmark profile
+        type: choice
+        options: [smoke, cuda]
+        default: smoke
+      baseline_run_id:
+        description: Previous successful run ID from this workflow (optional for first baseline)
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tensorlab-dedicated-performance
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, linux, x64, tensorlab-perf]
+    environment: gpu-benchmark
+    env:
+      PROFILE: ${{ inputs.profile }}
+      MACHINE_TAG: ${{ runner.name }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate benchmark dependencies
+        run: |
+          python -m venv .perf-venv
+          python -c "import os, pathlib; p=pathlib.Path('.perf-venv').resolve()/('Scripts' if os.name=='nt' else 'bin'); open(os.environ['GITHUB_PATH'],'a').write(str(p)+'\n')"
+      - run: python -m pip install -e .
+      - if: inputs.profile == 'cuda'
+        run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
+      - name: Candidate suite
+        run: python -m tensorlab.suite run --spec "suites/$PROFILE.json" --output perf-candidate --machine-tag "$MACHINE_TAG"
+      - name: Fetch baseline
+        if: inputs.baseline_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: tensorlab-performance-report
+          run-id: ${{ inputs.baseline_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: perf-baseline
+      - name: Regression gate
+        if: inputs.baseline_run_id != ''
+        run: python -m tensorlab.suite compare --baseline perf-baseline/suite.json --candidate perf-candidate/suite.json --output perf-regression
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tensorlab-performance-report
+          path: perf-candidate/suite.*
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tensorlab-performance-regression
+          path: perf-regression/regression.*
+          if-no-files-found: ignore
+          retention-days: 30
+
+
+

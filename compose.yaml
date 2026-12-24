@@ -1,0 +1,25 @@
+services:
+  controller:
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu
+    image: tensorlab:1.0-cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TENSORLAB_STATE_DIR: /state
+      TENSORLAB_QUEUE_CAPACITY: "16"
+      TENSORLAB_JOB_TIMEOUT: "900"
+    volumes:
+      - tensorlab-state:/state
+    init: true
+    stop_grace_period: 25s
+    restart: unless-stopped
+volumes:
+  tensorlab-state:
+
+
+
+
+

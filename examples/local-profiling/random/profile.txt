@@ -1,0 +1,16 @@
+         40964 function calls in 0.380 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.008    0.008    0.380    0.380 profiling.py:26(work)
+     8192    0.013    0.000    0.371    0.000 dataset.py:87(record)
+     8192    0.343    0.000    0.343    0.000 {method 'read' of '_io.BufferedReader' objects}
+     8192    0.012    0.000    0.012    0.000 {method 'seek' of '_io.BufferedReader' objects}
+     8192    0.002    0.000    0.002    0.000 {built-in method builtins.len}
+     8192    0.002    0.000    0.002    0.000 {built-in method nt.getpid}
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 dataset.py:82(close)
+
+

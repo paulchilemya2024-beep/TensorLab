@@ -1,0 +1,3 @@
+workers,exploratory_rate_rps,confirmed_tested_rate_rps,holdout_passes,holdout_trials,grid_ceiling_hit,grid_rate_ratio,worker_normalized_grid_ratio
+1,450.0,,1,2,False,,
+2,450.0,450.0,2,2,False,,

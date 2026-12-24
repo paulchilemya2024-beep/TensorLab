@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "tensorlab_version": "0.8.0",
+  "created_utc": "2026-12-24T02:14:38.374602+00:00",
+  "commit": null,
+  "spec": {
+    "name": "portable-smoke",
+    "repeats": 3,
+    "timeout_s": 60,
+    "cases": [
+      {
+        "name": "buffered-storage",
+        "kind": "storage",
+        "parameters": {
+          "records": 512,
+          "reads": 512,
+          "repeats": 2,
+          "seed": 42
+        },
+        "metrics": {
+          "sequential_mib_s": {
+            "max_regression_pct": 40,
+            "absolute_tolerance": 0,
+            "min": 0.01
+          },
+          "random_mib_s": {
+            "max_regression_pct": 40,
+            "absolute_tolerance": 0,
+            "min": 0.01
+          }
+        }
+      },
+      {
+        "name": "mock-single",
+        "kind": "inference",
+        "parameters": {
+          "backend": "mock",
+          "device": "cpu",
+          "precision": "fp32",
+          "requests": 80,
+          "clients": 4,
+          "workers": 1,
+          "max_batch": 1,
+          "batch_wait_ms": 2.0,
+          "queue_capacity": 64,
+          "arrival_rate": null,
+          "admission_timeout_ms": 1000.0,
+          "slo_ms": 500,
+          "warmup": 1,
+          "threads": 2,
+          "seed": 42,
+          "sample_interval": 1.0,
+          "mock_base_ms": 3.0,
+          "mock_item_ms": 1.0
+        },
+        "metrics": {
+          "completed_rps": {
+            "max_regression_pct": 30,
+            "absolute_tolerance": 0,
+            "min": 0.01
+          },
+          "p95_latency_ms": {
+            "max_regression_pct": 40,
+            "absolute_tolerance": 3
+          },
+          "failure_pct": {
+            "max_regression_pct": 0,
+            "absolute_tolerance": 0,
+            "max": 0
+          },
+          "rejection_pct": {
+            "max_regression_pct": 0,
+            "absolute_tolerance": 0,
+            "max": 0
+          }
+        }
+      },
+      {
+        "name": "mock-batched",
+        "kind": "inference",
+        "parameters": {
+          "backend": "mock",
+          "device": "cpu",
+          "precision": "fp32",
+          "requests": 80,
+          "clients": 4,
+          "workers": 1,
+          "max_batch": 4,
+          "batch_wait_ms": 2.0,
+          "queue_capacity": 64,
+          "arrival_rate": null,
+          "admission_timeout_ms": 1000.0,
+          "slo_ms": 500,
+          "warmup": 1,
+          "threads": 2,
+          "seed": 42,
+          "sample_interval": 1.0,
+          "mock_base_ms": 3.0,
+          "mock_item_ms": 1.0
+        },
+        "metrics": {
+          "completed_rps": {
+            "max_regression_pct": 30,
+            "absolute_tolerance": 0,
+            "min": 0.01
+          },
+          "p95_latency_ms": {
+            "max_regression_pct": 40,
+            "absolute_tolerance": 3
+          },
+          "failure_pct": {
+            "max_regression_pct": 0,
+            "absolute_tolerance": 0,
+            "max": 0
+          },
+          "rejection_pct": {
+            "max_regression_pct": 0,
+            "absolute_tolerance": 0,
+            "max": 0
+          }
+        }
+      }
+    ]
+  },
+  "spec_sha256": "66cced6ab71770a5534ebc4afbd5d1cddc5db9288618f695d5e57f650658539e",
+  "environment": {
+    "machine_tag": "local-gtx1650",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "logical_cpus": 8,
+    "ram_bytes": null,
+    "torch": {
+      "installed": false
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_total_mib": 4096.0
+      }
+    ]
+  },
+  "environment_sha256": "1630730cf6356971fba1dc0123c9d32aef10587c533843175279c8227e1c8283",
+  "trials": [
+    {
+      "case": "buffered-storage",
+      "trial": 1,
+      "status": "passed",
+      "job_id": "2a7e29c63f6749e4bc492962123826bd",
+      "metrics": {
+        "sequential_mib_s": 996.4492821995879,
+        "random_mib_s": 128.1023988205534
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-single",
+      "trial": 1,
+      "status": "passed",
+      "job_id": "99e8429332d046e8932380524fea3d78",
+      "metrics": {
+        "completed_rps": 225.33510149284035,
+        "p95_latency_ms": 17.99720501585398,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-batched",
+      "trial": 1,
+      "status": "passed",
+      "job_id": "67db65caa68f45a5b851c0025f719275",
+      "metrics": {
+        "completed_rps": 495.0565508279319,
+        "p95_latency_ms": 8.298410012503153,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-batched",
+      "trial": 2,
+      "status": "passed",
+      "job_id": "9274dd0bd518405b8583b096960e2e54",
+      "metrics": {
+        "completed_rps": 529.1404246315711,
+        "p95_latency_ms": 7.549134967848659,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-single",
+      "trial": 2,
+      "status": "passed",
+      "job_id": "a115f4a542e247fe8dd04d4667facb08",
+      "metrics": {
+        "completed_rps": 225.10114073945854,
+        "p95_latency_ms": 18.25930496561341,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    },
+    {
+      "case": "buffered-storage",
+      "trial": 2,
+      "status": "passed",
+      "job_id": "246955daa9d34650884dd83e7b62adc5",
+      "metrics": {
+        "sequential_mib_s": 1003.4826377508098,
+        "random_mib_s": 108.62225681648692
+      },
+      "errors": []
+    },
+    {
+      "case": "buffered-storage",
+      "trial": 3,
+      "status": "passed",
+      "job_id": "3cb2ed487fc1458584aff29744e43da6",
+      "metrics": {
+        "sequential_mib_s": 790.4529893978681,
+        "random_mib_s": 85.19750750568835
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-single",
+      "trial": 3,
+      "status": "passed",
+      "job_id": "8c1811d18686451d92190b31f8ae9343",
+      "metrics": {
+        "completed_rps": 226.27109199867166,
+        "p95_latency_ms": 18.3504600165179,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    },
+    {
+      "case": "mock-batched",
+      "trial": 3,
+      "status": "passed",
+      "job_id": "d5a2763955ff40d9aa6df8e26910c6a5",
+      "metrics": {
+        "completed_rps": 532.5054648566668,
+        "p95_latency_ms": 7.5427849718835205,
+        "failure_pct": 0.0,
+        "rejection_pct": 0.0
+      },
+      "errors": []
+    }
+  ],
+  "aggregates": [
+    {
+      "case": "buffered-storage",
+      "metric": "sequential_mib_s",
+      "direction": "higher",
+      "unit": "MiB/s",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 996.4492821995879,
+      "min": 790.4529893978681,
+      "max": 1003.4826377508098
+    },
+    {
+      "case": "buffered-storage",
+      "metric": "random_mib_s",
+      "direction": "higher",
+      "unit": "MiB/s",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 108.62225681648692,
+      "min": 85.19750750568835,
+      "max": 128.1023988205534
+    },
+    {
+      "case": "mock-single",
+      "metric": "completed_rps",
+      "direction": "higher",
+      "unit": "requests/s",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 225.33510149284035,
+      "min": 225.10114073945854,
+      "max": 226.27109199867166
+    },
+    {
+      "case": "mock-single",
+      "metric": "p95_latency_ms",
+      "direction": "lower",
+      "unit": "ms",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 18.25930496561341,
+      "min": 17.99720501585398,
+      "max": 18.3504600165179
+    },
+    {
+      "case": "mock-single",
+      "metric": "failure_pct",
+      "direction": "lower",
+      "unit": "percentage points",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    {
+      "case": "mock-single",
+      "metric": "rejection_pct",
+      "direction": "lower",
+      "unit": "percentage points",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    {
+      "case": "mock-batched",
+      "metric": "completed_rps",
+      "direction": "higher",
+      "unit": "requests/s",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 529.1404246315711,
+      "min": 495.0565508279319,
+      "max": 532.5054648566668
+    },
+    {
+      "case": "mock-batched",
+      "metric": "p95_latency_ms",
+      "direction": "lower",
+      "unit": "ms",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 7.549134967848659,
+      "min": 7.5427849718835205,
+      "max": 8.298410012503153
+    },
+    {
+      "case": "mock-batched",
+      "metric": "failure_pct",
+      "direction": "lower",
+      "unit": "percentage points",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    {
+      "case": "mock-batched",
+      "metric": "rejection_pct",
+      "direction": "lower",
+      "unit": "percentage points",
+      "valid_trials": 3,
+      "requested_trials": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  ]
+}

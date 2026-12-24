@@ -1,0 +1,88 @@
+{
+  "name": "portable-smoke",
+  "repeats": 3,
+  "timeout_s": 60,
+  "cases": [
+    {
+      "name": "buffered-storage",
+      "kind": "storage",
+      "parameters": {
+        "records": 512,
+        "reads": 512,
+        "repeats": 2
+      },
+      "metrics": {
+        "sequential_mib_s": {
+          "max_regression_pct": 40,
+          "min": 0.01
+        },
+        "random_mib_s": {
+          "max_regression_pct": 40,
+          "min": 0.01
+        }
+      }
+    },
+    {
+      "name": "mock-single",
+      "kind": "inference",
+      "parameters": {
+        "backend": "mock",
+        "device": "cpu",
+        "requests": 80,
+        "clients": 4,
+        "max_batch": 1,
+        "warmup": 1,
+        "slo_ms": 500
+      },
+      "metrics": {
+        "completed_rps": {
+          "max_regression_pct": 30,
+          "min": 0.01
+        },
+        "p95_latency_ms": {
+          "max_regression_pct": 40,
+          "absolute_tolerance": 3
+        },
+        "failure_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        },
+        "rejection_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        }
+      }
+    },
+    {
+      "name": "mock-batched",
+      "kind": "inference",
+      "parameters": {
+        "backend": "mock",
+        "device": "cpu",
+        "requests": 80,
+        "clients": 4,
+        "max_batch": 4,
+        "warmup": 1,
+        "slo_ms": 500
+      },
+      "metrics": {
+        "completed_rps": {
+          "max_regression_pct": 30,
+          "min": 0.01
+        },
+        "p95_latency_ms": {
+          "max_regression_pct": 40,
+          "absolute_tolerance": 3
+        },
+        "failure_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        },
+        "rejection_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        }
+      }
+    }
+  ]
+}

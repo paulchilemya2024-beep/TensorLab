@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensorlab-perf"
+version = "1.0.0"
+description = "Reproducible AI workload performance experiments"
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.5"]
+api = ["fastapi>=0.110,<1", "uvicorn>=0.29,<1", "pydantic>=2,<3"]
+api-test = ["fastapi>=0.110,<1", "uvicorn>=0.29,<1", "pydantic>=2,<3", "httpx>=0.27,<1"]
+
+kube = ["kubernetes>=30,<37"]
+
+[project.scripts]
+tensorlab = "tensorlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tensorlab*"]
+
+
+
+
+
+
+
+
+

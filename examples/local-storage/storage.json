@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "schema_version": 1,
+    "records": 8192,
+    "seed": 42,
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "dtype": "uint8",
+    "record_bytes": 3072,
+    "bytes": 25165824,
+    "sha256": "3dfb97d9f687b763f83449292452be1d268504d6333e1d57165c6af2bc74d65a",
+    "generation_s": 0.20929520000936463,
+    "generation_mib_s": 114.67057055740482
+  },
+  "reads": 8192,
+  "repeats": 3,
+  "seed": 42,
+  "cache_policy": "OS and Python buffered; cache not flushed",
+  "scope": "same prefix records; not physical device bandwidth",
+  "trials": [
+    {
+      "repeat": 1,
+      "access": "sequential",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.012485300016123801,
+      "read_mib_s": 1922.2605759577946,
+      "p95_record_ms": 0.000700005330145359
+    },
+    {
+      "repeat": 1,
+      "access": "random",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.30860230000689626,
+      "read_mib_s": 77.76999717585927,
+      "p95_record_ms": 0.07180002285167575
+    },
+    {
+      "repeat": 2,
+      "access": "random",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.30708859994774684,
+      "read_mib_s": 78.15334077554087,
+      "p95_record_ms": 0.07110001752153039
+    },
+    {
+      "repeat": 2,
+      "access": "sequential",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.011684899975080043,
+      "read_mib_s": 2053.9328578921445,
+      "p95_record_ms": 0.0005999463610351086
+    },
+    {
+      "repeat": 3,
+      "access": "sequential",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.011693199980072677,
+      "read_mib_s": 2052.474946199529,
+      "p95_record_ms": 0.0005999463610351086
+    },
+    {
+      "repeat": 3,
+      "access": "random",
+      "records": 8192,
+      "bytes": 25165824,
+      "elapsed_s": 0.3131011999794282,
+      "read_mib_s": 76.65253279635108,
+      "p95_record_ms": 0.07349997758865356
+    }
+  ],
+  "aggregates": [
+    {
+      "access": "sequential",
+      "median_read_mib_s": 2052.474946199529,
+      "median_p95_record_ms": 0.0005999463610351086
+    },
+    {
+      "access": "random",
+      "median_read_mib_s": 77.76999717585927,
+      "median_p95_record_ms": 0.07180002285167575
+    }
+  ]
+}

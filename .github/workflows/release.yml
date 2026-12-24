@@ -1,0 +1,55 @@
+name: Versioned container delivery
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches package version
+        run: |
+          python -c "import os,tomllib; v=tomllib.load(open('pyproject.toml','rb'))['project']['version']; assert os.environ['GITHUB_REF_NAME']=='v'+v, 'Tag/version mismatch'"
+      - name: Build both versioned images
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "IMAGE_BASE=$image" >> "$GITHUB_ENV"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$image:$GITHUB_REF_NAME-cpu" .
+          docker build --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu126 --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$image:$GITHUB_REF_NAME-cuda" .
+      - name: Smoke exact CPU image to publish
+        run: |
+          docker run -d --name release-smoke -p 127.0.0.1:8000:8000 "$IMAGE_BASE:$GITHUB_REF_NAME-cpu"
+          trap 'docker logs release-smoke; docker rm -f release-smoke' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/health && break; sleep 2; done
+          python scripts/smoke_api.py
+      - name: Authenticate and publish version tags
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE_BASE:$GITHUB_REF_NAME-cpu"
+          docker push "$IMAGE_BASE:$GITHUB_REF_NAME-cuda"
+          docker logout ghcr.io
+      - name: Record published digests
+        run: |
+          docker image inspect "$IMAGE_BASE:$GITHUB_REF_NAME-cpu" "$IMAGE_BASE:$GITHUB_REF_NAME-cuda" --format '{{json .RepoDigests}}' > image-digests.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-digests
+          path: image-digests.jsonl
+

@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!tensorlab/
+!tensorlab/**
+**/__pycache__/
+**/*.pyc
+

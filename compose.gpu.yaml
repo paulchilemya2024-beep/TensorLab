@@ -1,0 +1,20 @@
+services:
+  controller:
+    build:
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu126
+    image: tensorlab:1.0-cuda
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+
+
+
+

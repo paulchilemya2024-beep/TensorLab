@@ -1,0 +1,94 @@
+[
+  {
+    "job": {
+      "id": "911d907898b74dae8eea8ecee70d7480",
+      "kind": "storage",
+      "status": "succeeded",
+      "created_at": "2026-12-24T01:15:03.446424+00:00",
+      "started_at": "2026-12-24T01:15:03.472309+00:00",
+      "finished_at": "2026-12-24T01:15:04.982227+00:00",
+      "exit_code": 0,
+      "error": null,
+      "cancel_requested": false,
+      "parameters": {
+        "records": 512,
+        "reads": 512,
+        "repeats": 3,
+        "seed": 42
+      }
+    },
+    "artifacts": [
+      {
+        "name": "job.log",
+        "bytes": 815
+      },
+      {
+        "name": "results/storage-9e6c58b7447548728b1b837c48c13e57/report.md",
+        "bytes": 241
+      },
+      {
+        "name": "results/storage-9e6c58b7447548728b1b837c48c13e57/storage.csv",
+        "bytes": 574
+      },
+      {
+        "name": "results/storage-9e6c58b7447548728b1b837c48c13e57/storage.json",
+        "bytes": 2359
+      }
+    ]
+  },
+  {
+    "job": {
+      "id": "15753ed742a94db4a22916a4163d81a2",
+      "kind": "inference",
+      "status": "succeeded",
+      "created_at": "2026-12-24T01:15:03.504105+00:00",
+      "started_at": "2026-12-24T01:15:05.006145+00:00",
+      "finished_at": "2026-12-24T01:15:07.272039+00:00",
+      "exit_code": 0,
+      "error": null,
+      "cancel_requested": false,
+      "parameters": {
+        "backend": "mock",
+        "device": "auto",
+        "precision": "fp32",
+        "requests": 120,
+        "clients": 4,
+        "workers": 1,
+        "max_batch": 4,
+        "batch_wait_ms": 2.0,
+        "queue_capacity": 64,
+        "arrival_rate": null,
+        "admission_timeout_ms": 1000.0,
+        "slo_ms": 100.0,
+        "warmup": 1,
+        "threads": 2,
+        "seed": 42,
+        "sample_interval": 1.0,
+        "mock_base_ms": 3.0,
+        "mock_item_ms": 1.0
+      }
+    },
+    "artifacts": [
+      {
+        "name": "job.log",
+        "bytes": 1015
+      },
+      {
+        "name": "results/32fe10fdc31a49968618a8ff05c1584f/batches.csv",
+        "bytes": 963
+      },
+      {
+        "name": "results/32fe10fdc31a49968618a8ff05c1584f/inference.json",
+        "bytes": 44563
+      },
+      {
+        "name": "results/32fe10fdc31a49968618a8ff05c1584f/requests.csv",
+        "bytes": 8852
+      },
+      {
+        "name": "results/32fe10fdc31a49968618a8ff05c1584f/summary.csv",
+        "bytes": 557
+      }
+    ]
+  }
+]

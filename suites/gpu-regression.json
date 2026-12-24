@@ -1,0 +1,22 @@
+{
+  "name": "gpu-regression",
+  "repeats": 3,
+  "timeout_s": 180,
+  "cases": [
+    {
+      "name":"fp32-training","kind":"benchmark",
+      "parameters":{"device":"cuda","workload":"training","precision":"fp32","batch_size":16,"warmup":10,"steps":100,"threads":2},
+      "metrics":{"throughput_samples_s":{"min":0.01,"max_regression_pct":20},"p95_batch_latency_ms":{"max_regression_pct":25,"absolute_tolerance":0.2},"cuda_peak_allocated_bytes":{"max_regression_pct":10,"absolute_tolerance":1048576}}
+    },
+    {
+      "name":"amp-training","kind":"benchmark",
+      "parameters":{"device":"cuda","workload":"training","precision":"amp-fp16","batch_size":16,"warmup":10,"steps":100,"threads":2},
+      "metrics":{"throughput_samples_s":{"min":0.01,"max_regression_pct":20},"p95_batch_latency_ms":{"max_regression_pct":25,"absolute_tolerance":0.2},"cuda_peak_allocated_bytes":{"max_regression_pct":10,"absolute_tolerance":1048576}}
+    },
+    {
+      "name":"concurrent-inference","kind":"inference",
+      "parameters":{"backend":"torch","device":"cuda","precision":"fp32","requests":160,"clients":4,"workers":1,"max_batch":4,"warmup":5,"slo_ms":500},
+      "metrics":{"completed_rps":{"min":0.01,"max_regression_pct":20},"p95_latency_ms":{"max_regression_pct":25,"absolute_tolerance":1},"failure_pct":{"max":0,"max_regression_pct":0},"rejection_pct":{"max":0,"max_regression_pct":0}}
+    }
+  ]
+}

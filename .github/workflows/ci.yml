@@ -1,0 +1,131 @@
+name: TensorLab CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -e ".[api-test]"
+      - run: python -m unittest discover -s tests -v
+  cpu-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[api-test]"
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -v
+  benchmark-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - run: python -m tensorlab.suite run --spec suites/smoke.json --output artifacts/portable --machine-tag hosted-ci
+      - run: python -m tensorlab.scaling --backend mock --device cpu --rates 100 250 --workers 1 2 --duration 0.5 --holdout-duration 1 --repeats 1 --holdout-repeats 1 --output artifacts/scaling
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-benchmark
+          path: |
+            artifacts/scaling/**
+            artifacts/portable/suite.*
+            artifacts/portable/state/jobs/*/results/**
+            artifacts/portable/state/jobs/*/job.log
+          if-no-files-found: warn
+          retention-days: 14
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: |
+          python -m venv /tmp/tensorlab-package
+          /tmp/tensorlab-package/bin/python -m pip install --no-deps dist/*.whl
+          cd /tmp
+          /tmp/tensorlab-package/bin/python -m tensorlab --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/*
+          retention-days: 14
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GRAFANA_ADMIN_PASSWORD: ci-ephemeral-monitoring-password
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.yaml -f compose.monitoring.yaml config --quiet
+      - run: docker compose -f compose.yaml -f compose.gpu.yaml -f compose.monitoring.yaml config --quiet
+      - run: docker compose -f compose.yaml -f compose.monitoring.yaml up --build -d --wait --wait-timeout 180
+      - run: python3 scripts/smoke_api.py
+      - run: python3 scripts/smoke_monitoring.py
+      - if: always()
+        run: docker compose -f compose.yaml -f compose.monitoring.yaml logs
+      - if: always()
+        run: docker compose -f compose.yaml -f compose.monitoring.yaml down
+  kubernetes-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: tensorlab-ci
+      - run: docker build -t tensorlab:1.0-cpu .
+      - run: kind load docker-image tensorlab:1.0-cpu --name tensorlab-ci
+      - name: Prepare CI-only local PV
+        run: |
+          docker exec tensorlab-ci-control-plane mkdir -p /var/local/tensorlab-state
+          docker exec tensorlab-ci-control-plane chown 10001:10001 /var/local/tensorlab-state
+          kubectl kustomize k8s-ci
+          kubectl apply -k k8s-ci
+          kubectl -n tensorlab rollout status deployment/tensorlab-controller --timeout=180s
+      - name: Run real cluster API smoke
+        run: |
+          kubectl -n tensorlab port-forward service/tensorlab-controller 8000:8000 > /tmp/tensorlab-port-forward.log 2>&1 &
+          pf=$!
+          trap 'kill "$pf" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/health && break; sleep 2; done
+          python3 scripts/smoke_api.py
+          kubectl -n tensorlab get jobs,pods,pvc
+          kubectl -n tensorlab wait --for=condition=complete job -l app.kubernetes.io/component=benchmark --timeout=120s
+      - if: always()
+        run: |
+          kubectl -n tensorlab get jobs,pods,pvc -o wide || true
+          kubectl -n tensorlab logs deployment/tensorlab-controller || true
+          kubectl -n tensorlab get events --sort-by=.metadata.creationTimestamp || true
+
+
+
+
+

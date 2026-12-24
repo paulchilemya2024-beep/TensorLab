@@ -1,0 +1,9 @@
+{
+  "mode": "storage-python",
+  "reads": 8192,
+  "access": "sequential",
+  "seed": 42,
+  "scope": "single-thread buffered record reading; profiler overhead included",
+  "profiled_seconds": 0.08890139999999999,
+  "functions": 9
+}

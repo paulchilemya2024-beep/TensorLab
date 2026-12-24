@@ -1,0 +1,10 @@
+file,line,function,primitive_calls,calls,self_seconds,cumulative_seconds
+profiling.py,26,work,1,1,0.0032242000000000004,0.0888502
+dataset.py,87,record,8192,8192,0.009783,0.08562600000000001
+~,0,<method 'read' of '_io.BufferedReader' objects>,8192,8192,0.055279,0.055279
+~,0,<built-in method _io.open>,1,1,0.014422200000000001,0.014422200000000001
+~,0,<method 'seek' of '_io.BufferedReader' objects>,8192,8192,0.0036060000000000003,0.0036060000000000003
+~,0,<built-in method nt.getpid>,8192,8192,0.0013264000000000001,0.0013264000000000001
+~,0,<built-in method builtins.len>,8192,8192,0.0012089000000000002,0.0012089000000000002
+~,0,<method 'disable' of '_lsprof.Profiler' objects>,1,1,5.1200000000000004e-05,5.1200000000000004e-05
+dataset.py,82,close,1,1,5.000000000000001e-07,5.000000000000001e-07

@@ -1,0 +1,81 @@
+{
+  "name": "cuda-perf",
+  "repeats": 3,
+  "timeout_s": 180,
+  "cases": [
+    {
+      "name": "cuda-fp32-training",
+      "kind": "benchmark",
+      "parameters": {
+        "device": "cuda",
+        "workload": "training",
+        "batch_size": 16,
+        "warmup": 10,
+        "steps": 100
+      },
+      "metrics": {
+        "throughput_samples_s": {
+          "max_regression_pct": 15,
+          "min": 1
+        },
+        "p95_batch_latency_ms": {
+          "max_regression_pct": 20,
+          "absolute_tolerance": 1
+        },
+        "cuda_peak_allocated_bytes": {
+          "max_regression_pct": 10
+        }
+      }
+    },
+    {
+      "name": "cuda-fp16-comparison",
+      "kind": "precision",
+      "parameters": {
+        "device": "cuda",
+        "workload": "training",
+        "batch_sizes": [
+          16,
+          32
+        ],
+        "repeats": 2,
+        "warmup": 10,
+        "steps": 100
+      },
+      "metrics": {
+        "median_throughput_speedup": {
+          "max_regression_pct": 20,
+          "min": 0.01
+        }
+      }
+    },
+    {
+      "name": "cuda-inference",
+      "kind": "inference",
+      "parameters": {
+        "device": "cuda",
+        "backend": "torch",
+        "requests": 400,
+        "clients": 8,
+        "max_batch": 4
+      },
+      "metrics": {
+        "completed_rps": {
+          "max_regression_pct": 15,
+          "min": 1
+        },
+        "p95_latency_ms": {
+          "max_regression_pct": 20,
+          "absolute_tolerance": 1
+        },
+        "failure_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        },
+        "rejection_pct": {
+          "max": 0,
+          "max_regression_pct": 0
+        }
+      }
+    }
+  ]
+}

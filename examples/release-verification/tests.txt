@@ -1,0 +1,69 @@
+test_cpu_bf16 (test_amp.AMPTests.test_cpu_bf16) ... skipped 'PyTorch is not installed'
+test_cuda_fp16 (test_amp.AMPTests.test_cuda_fp16) ... skipped 'PyTorch is not installed'
+test_cpu_fp16_rejected (test_compare.CompareTests.test_cpu_fp16_rejected) ... ok
+test_invalid_and_failed_runs_excluded (test_compare.CompareTests.test_invalid_and_failed_runs_excluded) ... ok
+test_invalid_experiment_config (test_compare.CompareTests.test_invalid_experiment_config) ... ok
+test_no_valid_pairs (test_compare.CompareTests.test_no_valid_pairs) ... ok
+test_ratio_and_memory (test_compare.CompareTests.test_ratio_and_memory) ... ok
+test_sweep_alternation_and_export (test_compare.CompareTests.test_sweep_alternation_and_export) ... ok
+test_config_validation (test_core.CoreTests.test_config_validation) ... ok
+test_export (test_core.CoreTests.test_export) ... ok
+test_gpu_parser (test_core.CoreTests.test_gpu_parser) ... ok
+test_metrics (test_core.CoreTests.test_metrics) ... ok
+test_percentile (test_core.CoreTests.test_percentile) ... ok
+test_cli_dispatch (test_data.DatasetTests.test_cli_dispatch) ... ok
+test_config_and_sweep (test_data.DatasetTests.test_config_and_sweep) ... ok
+test_corruption (test_data.DatasetTests.test_corruption) ... ok
+test_deterministic_and_record_parity (test_data.DatasetTests.test_deterministic_and_record_parity) ... ok
+test_phase_math (test_data.DatasetTests.test_phase_math) ... ok
+test_storage_real (test_data.DatasetTests.test_storage_real) ... ok
+test_cpu_sources_and_spawn (test_data.PipelineIntegration.test_cpu_sources_and_spawn) ... skipped 'PyTorch is not installed'
+test_cuda_pinned (test_data.PipelineIntegration.test_cuda_pinned) ... skipped 'PyTorch is not installed'
+test_torch_cpu (test_inference.InferenceIntegration.test_torch_cpu) ... skipped 'PyTorch is not installed'
+test_torch_cuda (test_inference.InferenceIntegration.test_torch_cuda) ... skipped 'PyTorch is not installed'
+test_accounting_and_dynamic_batching (test_inference.InferenceTests.test_accounting_and_dynamic_batching) ... ok
+test_cli_mock (test_inference.InferenceTests.test_cli_mock) ... ok
+test_export_and_sweep (test_inference.InferenceTests.test_export_and_sweep) ... ok
+test_open_loop_overload (test_inference.InferenceTests.test_open_loop_overload) ... ok
+test_service_failure (test_inference.InferenceTests.test_service_failure) ... ok
+test_timeout_and_validation (test_inference.InferenceTests.test_timeout_and_validation) ... ok
+test_api (test_jobs.APITests.test_api) ... skipped 'FastAPI HTTP test dependencies unavailable'
+test_commands_allowlisted (test_jobs.SpecTests.test_commands_allowlisted) ... ok
+test_queue_and_recovery (test_jobs.StoreTests.test_queue_and_recovery) ... ok
+test_real_subprocesses (test_jobs.StoreTests.test_real_subprocesses) ... ok
+test_running_cancel_and_exclusive_lock (test_jobs.StoreTests.test_running_cancel_and_exclusive_lock) ... ok
+test_timeout (test_jobs.StoreTests.test_timeout) ... ok
+test_cancel_and_recovery (test_kube.KubernetesTests.test_cancel_and_recovery) ... ok
+test_failure_and_missing_marker (test_kube.KubernetesTests.test_failure_and_missing_marker) ... ok
+test_manifest_cpu_gpu_and_validation (test_kube.KubernetesTests.test_manifest_cpu_gpu_and_validation) ... ok
+test_real_worker_artifacts_with_mock_cluster (test_kube.KubernetesTests.test_real_worker_artifacts_with_mock_cluster) ... ok
+test_refuse_unowned_job (test_kube.KubernetesTests.test_refuse_unowned_job) ... ok
+test_collector_lifecycle (test_prometheus.MetricsTests.test_collector_lifecycle) ... ok
+test_dashboard_queries_and_layout (test_prometheus.MetricsTests.test_dashboard_queries_and_layout) ... ok
+test_real_jobs_and_metrics_cache (test_prometheus.MetricsTests.test_real_jobs_and_metrics_cache) ... ok
+test_result_metrics_units (test_prometheus.MetricsTests.test_result_metrics_units) ... ok
+test_units_and_escaping (test_prometheus.MetricsTests.test_units_and_escaping) ... ok
+test_driver_in_fingerprint (test_release.ReleaseTests.test_driver_in_fingerprint) ... ok
+test_gpu_not_available_not_ready (test_release.ReleaseTests.test_gpu_not_available_not_ready) ... ok
+test_gpu_suite_real_cuda_only (test_release.ReleaseTests.test_gpu_suite_real_cuda_only) ... ok
+test_unavailable_command (test_release.ReleaseTests.test_unavailable_command) ... ok
+test_grid_and_holdout (test_scaling.ScalingTests.test_grid_and_holdout) ... ok
+test_grid_validation (test_scaling.ScalingTests.test_grid_validation) ... ok
+test_real_mock_cpu_efficiency (test_scaling.ScalingTests.test_real_mock_cpu_efficiency) ... ok
+test_slo_gate (test_scaling.ScalingTests.test_slo_gate) ... ok
+test_storage_profiler (test_scaling.ScalingTests.test_storage_profiler) ... ok
+test_cpu_trace (test_scaling.TorchProfileTests.test_cpu_trace) ... skipped 'PyTorch is not installed'
+test_cuda_trace (test_scaling.TorchProfileTests.test_cuda_trace) ... skipped 'PyTorch is not installed'
+test_actual_suite (test_suite.SuiteTests.test_actual_suite) ... ok
+test_incomparable (test_suite.SuiteTests.test_incomparable) ... ok
+test_policy_and_validation (test_suite.SuiteTests.test_policy_and_validation) ... ok
+test_regression_directions_and_zero (test_suite.SuiteTests.test_regression_directions_and_zero) ... ok
+test_cpu_inference_and_training (test_workload.WorkloadTests.test_cpu_inference_and_training) ... skipped 'PyTorch is not installed'
+test_cuda (test_workload.WorkloadTests.test_cuda) ... skipped 'PyTorch is not installed'
+
+----------------------------------------------------------------------
+Ran 62 tests in 19.330s
+
+OK (skipped=11)
+Benchmark completed; reports saved on shared volume
+Benchmark completed; reports saved on shared volume

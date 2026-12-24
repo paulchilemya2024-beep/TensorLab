@@ -1,0 +1,12 @@
+# v0.4 concurrent inference protocol
+
+- In-process load generator, bounded FIFO request queue and configurable worker threads. Workers take the first request, then wait up to the batching window or take up to max_batch queued requests. This is dynamic batching, not an HTTP server.
+- Closed loop: N clients each submit one request at a time and wait for completion; timed admission can reject. Open loop: one producer schedules fixed-rate arrivals independently of completion; full queue rejects immediately. Arrival scheduler lag is measured. End-to-end submission latency includes admission and batch formation. Open-loop schedule-to-completion is also reported to expose pacing lag.
+- Requests are synthetic, one sample each. Torch backend uses identical seeded replicas of the small CNN and resident synthetic input buffers. CPU worker threads share the host thread pool; CUDA replica uses its own stream and synchronizes it before counting a completion. Replication increases GPU memory. No network, JSON serialization, host input transfer, or postprocessing is measured. This is not a production serving platform.
+- Mock backend sleeps for base + item cost times batch size. Its real queue, worker and pacing measurements test the scheduler only. Never present them as AI/GPU inference results.
+- Warm each worker before timed runs. Preflight confirms finite Torch output, but does not validate all measured outputs or model accuracy. Individual runtime service failures and queue rejects are recorded. Latency percentiles include successful requests only; any rejected/failed request reduces SLO success rate, whose denominator is all attempts.
+- Throughput uses complete wall-clock request window including queue drain. Target rate is not achieved rate. Attempted RPS uses same elapsed window and measured pacing lag is distinct. Batch service time is wall-clock worker execution; repeated within each request in the batch, so per-request p95 service is request-weighted.
+- Reports include each request, batch, resource samples, CUDA allocator peak and sweep aggregate medians. A run with rejections is valid overload evidence, not silently discarded. Configurations alternate order across repeats.
+- GPU utilization is host-wide sampler data (if sampled); short runs may return no samples. Peak CUDA memory describes PyTorch allocator, not all GPU memory.
+- Relevant PyTorch references: https://docs.pytorch.org/docs/stable/notes/cuda.html and https://docs.pytorch.org/docs/stable/generated/torch.autograd.grad_mode.inference_mode.html .
+

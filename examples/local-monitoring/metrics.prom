@@ -1,0 +1,111 @@
+# HELP tensorlab_host_cpu_utilization_ratio System CPU utilization fraction
+# TYPE tensorlab_host_cpu_utilization_ratio gauge
+tensorlab_host_cpu_utilization_ratio 0.3050847457627119
+# HELP tensorlab_host_memory_total_bytes System memory total bytes
+# TYPE tensorlab_host_memory_total_bytes gauge
+tensorlab_host_memory_total_bytes 7986896896
+# HELP tensorlab_host_memory_used_bytes System memory total minus available bytes
+# TYPE tensorlab_host_memory_used_bytes gauge
+tensorlab_host_memory_used_bytes 7201083392
+# HELP tensorlab_gpu_telemetry_available One when visible GPU telemetry is available
+# TYPE tensorlab_gpu_telemetry_available gauge
+tensorlab_gpu_telemetry_available 1
+# HELP tensorlab_gpu_utilization_ratio Visible physical GPU utilization fraction
+# TYPE tensorlab_gpu_utilization_ratio gauge
+tensorlab_gpu_utilization_ratio{gpu="0",name="NVIDIA GeForce GTX 1650"} 0.0
+# HELP tensorlab_gpu_memory_used_bytes Visible physical GPU memory used bytes
+# TYPE tensorlab_gpu_memory_used_bytes gauge
+tensorlab_gpu_memory_used_bytes{gpu="0",name="NVIDIA GeForce GTX 1650"} 0.0
+# HELP tensorlab_gpu_memory_total_bytes Visible physical GPU memory total bytes
+# TYPE tensorlab_gpu_memory_total_bytes gauge
+tensorlab_gpu_memory_total_bytes{gpu="0",name="NVIDIA GeForce GTX 1650"} 4294967296.0
+# HELP tensorlab_gpu_temperature_celsius Visible physical GPU temperature Celsius
+# TYPE tensorlab_gpu_temperature_celsius gauge
+tensorlab_gpu_temperature_celsius{gpu="0",name="NVIDIA GeForce GTX 1650"} 39.2
+# HELP tensorlab_jobs Persisted job count by current state
+# TYPE tensorlab_jobs gauge
+tensorlab_jobs{kind="benchmark",status="queued"} 0
+tensorlab_jobs{kind="benchmark",status="running"} 0
+tensorlab_jobs{kind="benchmark",status="succeeded"} 0
+tensorlab_jobs{kind="benchmark",status="failed"} 0
+tensorlab_jobs{kind="benchmark",status="cancelled"} 0
+tensorlab_jobs{kind="benchmark",status="interrupted"} 0
+tensorlab_jobs{kind="precision",status="queued"} 0
+tensorlab_jobs{kind="precision",status="running"} 0
+tensorlab_jobs{kind="precision",status="succeeded"} 0
+tensorlab_jobs{kind="precision",status="failed"} 0
+tensorlab_jobs{kind="precision",status="cancelled"} 0
+tensorlab_jobs{kind="precision",status="interrupted"} 0
+tensorlab_jobs{kind="inference",status="queued"} 0
+tensorlab_jobs{kind="inference",status="running"} 0
+tensorlab_jobs{kind="inference",status="succeeded"} 1
+tensorlab_jobs{kind="inference",status="failed"} 0
+tensorlab_jobs{kind="inference",status="cancelled"} 0
+tensorlab_jobs{kind="inference",status="interrupted"} 0
+tensorlab_jobs{kind="storage",status="queued"} 0
+tensorlab_jobs{kind="storage",status="running"} 0
+tensorlab_jobs{kind="storage",status="succeeded"} 1
+tensorlab_jobs{kind="storage",status="failed"} 0
+tensorlab_jobs{kind="storage",status="cancelled"} 0
+tensorlab_jobs{kind="storage",status="interrupted"} 0
+tensorlab_jobs{kind="pipeline",status="queued"} 0
+tensorlab_jobs{kind="pipeline",status="running"} 0
+tensorlab_jobs{kind="pipeline",status="succeeded"} 0
+tensorlab_jobs{kind="pipeline",status="failed"} 0
+tensorlab_jobs{kind="pipeline",status="cancelled"} 0
+tensorlab_jobs{kind="pipeline",status="interrupted"} 0
+# HELP tensorlab_job_capacity Maximum active queued and running jobs
+# TYPE tensorlab_job_capacity gauge
+tensorlab_job_capacity 16
+# HELP tensorlab_worker_running One when job worker thread is alive
+# TYPE tensorlab_worker_running gauge
+tensorlab_worker_running 0
+# HELP tensorlab_active_job_age_seconds Age of oldest running job; zero when none
+# TYPE tensorlab_active_job_age_seconds gauge
+tensorlab_active_job_age_seconds 0
+# HELP tensorlab_latest_job_completed_timestamp_seconds Latest successful job completion Unix timestamp
+# TYPE tensorlab_latest_job_completed_timestamp_seconds gauge
+tensorlab_latest_job_completed_timestamp_seconds{backend="mock",kind="inference"} 1798075403.865841
+tensorlab_latest_job_completed_timestamp_seconds{backend="filesystem",kind="storage"} 1798075402.091994
+# HELP tensorlab_latest_job_duration_seconds Latest successful job wall duration seconds
+# TYPE tensorlab_latest_job_duration_seconds gauge
+tensorlab_latest_job_duration_seconds{backend="mock",kind="inference"} 1.7509148120880127
+tensorlab_latest_job_duration_seconds{backend="filesystem",kind="storage"} 1.1187291145324707
+# HELP tensorlab_latest_requests_per_second Latest completed inference throughput requests per second; mock is simulation
+# TYPE tensorlab_latest_requests_per_second gauge
+tensorlab_latest_requests_per_second{backend="mock",device="simulation",precision="fp32"} 528.7992907079231
+# HELP tensorlab_latest_request_latency_seconds Latest completed successful request latency seconds
+# TYPE tensorlab_latest_request_latency_seconds gauge
+tensorlab_latest_request_latency_seconds{backend="mock",device="simulation",percentile="p50",precision="fp32"} 0.007367349986452609
+tensorlab_latest_request_latency_seconds{backend="mock",device="simulation",percentile="p95",precision="fp32"} 0.00762912500067614
+tensorlab_latest_request_latency_seconds{backend="mock",device="simulation",percentile="p99",precision="fp32"} 0.007797279972583056
+# HELP tensorlab_latest_inference_rejection_ratio Latest completed inference rejection fraction across attempts
+# TYPE tensorlab_latest_inference_rejection_ratio gauge
+tensorlab_latest_inference_rejection_ratio{backend="mock",device="simulation",precision="fp32"} 0.0
+# HELP tensorlab_latest_inference_failure_ratio Latest completed inference failure fraction across attempts
+# TYPE tensorlab_latest_inference_failure_ratio gauge
+tensorlab_latest_inference_failure_ratio{backend="mock",device="simulation",precision="fp32"} 0.0
+# HELP tensorlab_latest_inference_slo_success_ratio Latest completed inference slo_success fraction across attempts
+# TYPE tensorlab_latest_inference_slo_success_ratio gauge
+tensorlab_latest_inference_slo_success_ratio{backend="mock",device="simulation",precision="fp32"} 1.0
+# HELP tensorlab_latest_inference_batch_size Latest inference mean observed batch size
+# TYPE tensorlab_latest_inference_batch_size gauge
+tensorlab_latest_inference_batch_size{backend="mock",device="simulation",precision="fp32"} 4
+# HELP tensorlab_latest_result_available One when latest successful report can be read
+# TYPE tensorlab_latest_result_available gauge
+tensorlab_latest_result_available{backend="mock",kind="inference"} 1
+tensorlab_latest_result_available{backend="filesystem",kind="storage"} 1
+# HELP tensorlab_latest_storage_read_bytes_per_second Latest buffered application read bytes per second; not raw SSD
+# TYPE tensorlab_latest_storage_read_bytes_per_second gauge
+tensorlab_latest_storage_read_bytes_per_second{access="sequential"} 2234816696.6683664
+tensorlab_latest_storage_read_bytes_per_second{access="random"} 206150176.14821282
+# HELP tensorlab_latest_storage_record_latency_seconds Latest median p95 buffered record latency seconds
+# TYPE tensorlab_latest_storage_record_latency_seconds gauge
+tensorlab_latest_storage_record_latency_seconds{access="sequential"} 7.449794793501486e-07
+tensorlab_latest_storage_record_latency_seconds{access="random"} 2.607002388685941e-05
+# HELP tensorlab_exporter_collection_success Last collection success
+# TYPE tensorlab_exporter_collection_success gauge
+tensorlab_exporter_collection_success 1
+# HELP tensorlab_exporter_sample_timestamp_seconds Last collection Unix timestamp
+# TYPE tensorlab_exporter_sample_timestamp_seconds gauge
+tensorlab_exporter_sample_timestamp_seconds 1798075405.3823578

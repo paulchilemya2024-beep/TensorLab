@@ -1,0 +1,101 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tensorlab-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "namespace": "tensorlab",
+    "labels": {
+      "app.kubernetes.io/name": "tensorlab",
+      "app.kubernetes.io/component": "benchmark",
+      "tensorlab-job-id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 900,
+    "ttlSecondsAfterFinished": 3600,
+    "parallelism": 1,
+    "completions": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "tensorlab",
+          "app.kubernetes.io/component": "benchmark",
+          "tensorlab-job-id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "benchmark",
+            "image": "tensorlab:0.7-cpu",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "tensorlab.kube_worker"
+            ],
+            "args": [
+              "--kind",
+              "inference",
+              "--job-id",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "--params-json",
+              "{\"backend\": \"mock\", \"device\": \"cpu\", \"precision\": \"fp32\", \"requests\": 120, \"clients\": 4, \"workers\": 1, \"max_batch\": 4, \"batch_wait_ms\": 2.0, \"queue_capacity\": 64, \"arrival_rate\": null, \"admission_timeout_ms\": 1000.0, \"slo_ms\": 100.0, \"warmup\": 3, \"threads\": 2, \"seed\": 42, \"sample_interval\": 1.0, \"mock_base_ms\": 3.0, \"mock_item_ms\": 1.0}"
+            ],
+            "env": [
+              {
+                "name": "PYTHONUNBUFFERED",
+                "value": "1"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "4Gi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "state",
+                "mountPath": "/state"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "state",
+            "persistentVolumeClaim": {
+              "claimName": "tensorlab-state"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

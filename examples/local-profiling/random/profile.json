@@ -1,0 +1,9 @@
+{
+  "mode": "storage-python",
+  "reads": 8192,
+  "access": "random",
+  "seed": 42,
+  "scope": "single-thread buffered record reading; profiler overhead included",
+  "profiled_seconds": 0.37969420000000004,
+  "functions": 9
+}

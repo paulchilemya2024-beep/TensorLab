@@ -1,0 +1,11 @@
+case,metric,unit,direction,baseline,candidate,deterioration,tolerance,regression_pct,status
+buffered-storage,sequential_mib_s,MiB/s,higher,1320.9313978542928,996.4492821995879,324.4821156547049,528.372559141717,24.56464553585374,passed
+buffered-storage,random_mib_s,MiB/s,higher,177.3213850998356,108.62225681648692,68.69912828334867,70.92855403993424,38.74272031242574,passed
+mock-single,completed_rps,requests/s,higher,225.58646840516937,225.33510149284035,0.25136691232901853,67.67594052155081,0.11142818720737524,passed
+mock-single,p95_latency_ms,ms,lower,18.02983003144618,18.25930496561341,0.22947493416722864,7.2119320125784725,1.272751511062483,passed
+mock-single,failure_pct,percentage points,lower,0.0,0.0,0.0,0.0,,passed
+mock-single,rejection_pct,percentage points,lower,0.0,0.0,0.0,0.0,,passed
+mock-batched,completed_rps,requests/s,higher,520.2287706632593,529.1404246315711,-8.911653968311839,156.06863119897778,-1.7130259745054153,passed
+mock-batched,p95_latency_ms,ms,lower,7.69332000054419,7.549134967848659,-0.14418503269553185,3.077328000217676,-1.8741587856131403,passed
+mock-batched,failure_pct,percentage points,lower,0.0,0.0,0.0,0.0,,passed
+mock-batched,rejection_pct,percentage points,lower,0.0,0.0,0.0,0.0,,passed

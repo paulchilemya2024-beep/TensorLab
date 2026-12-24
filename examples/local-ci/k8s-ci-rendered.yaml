@@ -1,0 +1,156 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tensorlab
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tensorlab-controller
+  namespace: tensorlab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tensorlab-controller
+  namespace: tensorlab
+rules:
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - create
+  - get
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tensorlab-controller
+  namespace: tensorlab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tensorlab-controller
+subjects:
+- kind: ServiceAccount
+  name: tensorlab-controller
+  namespace: tensorlab
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tensorlab-controller
+  namespace: tensorlab
+spec:
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+  selector:
+    app: tensorlab-controller
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: tensorlab-ci-pv
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 5Gi
+  hostPath:
+    path: /var/local/tensorlab-state
+    type: Directory
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tensorlab-state
+  namespace: tensorlab
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ""
+  volumeName: tensorlab-ci-pv
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tensorlab-controller
+  namespace: tensorlab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tensorlab-controller
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: tensorlab-controller
+    spec:
+      containers:
+      - env:
+        - name: TENSORLAB_EXECUTOR
+          value: kubernetes
+        - name: TENSORLAB_STATE_DIR
+          value: /state
+        - name: TENSORLAB_KUBE_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: TENSORLAB_KUBE_PVC
+          value: tensorlab-state
+        - name: TENSORLAB_KUBE_CPU_IMAGE
+          value: tensorlab:0.8-cpu
+        - name: TENSORLAB_KUBE_GPU_IMAGE
+          value: tensorlab:0.8-cuda
+        image: tensorlab:0.8-cpu
+        imagePullPolicy: IfNotPresent
+        name: controller
+        ports:
+        - containerPort: 8000
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: "1"
+            memory: 2Gi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /state
+          name: state
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: tensorlab-controller
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tensorlab-state
